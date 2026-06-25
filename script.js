@@ -1,5 +1,33 @@
 console.clear();
 
+const musicButton = document.querySelector("#musicButton");
+const music = new Audio("./assets/mothers%20day%20music.mp3");
+music.loop = true;
+music.volume = 0.3;
+music.preload = "auto";
+
+musicButton.addEventListener("click", () => {
+  if (music.paused) {
+    music.play().then(() => {
+      musicButton.classList.add("is-playing");
+      musicButton.setAttribute("aria-label", "Pause music");
+    }).catch(() => {
+      musicButton.classList.remove("is-playing");
+      musicButton.setAttribute("aria-label", "Play music");
+    });
+    return;
+  }
+
+  music.pause();
+  musicButton.classList.remove("is-playing");
+  musicButton.setAttribute("aria-label", "Play music");
+});
+
+music.addEventListener("ended", () => {
+  musicButton.classList.remove("is-playing");
+  musicButton.setAttribute("aria-label", "Play music");
+});
+
 /* SETUP */
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x000000);

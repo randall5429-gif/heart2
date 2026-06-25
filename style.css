@@ -1,6 +1,7 @@
 body {
   margin: 0;
   overflow: hidden;
+  background: #000;
 }
 
 .controls {
@@ -14,7 +15,44 @@ canvas {
   position: absolute;
 }
 
-svg {
+.music-button {
+  position: fixed;
+  z-index: 2;
+  left: 50%;
+  bottom: clamp(28px, 6vh, 56px);
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  color: #fff7fb;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  box-shadow:
+    0 14px 44px rgba(238, 82, 130, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transform: translateX(-50%);
+  transition: background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.music-button:hover,
+.music-button.is-playing {
+  background: rgba(238, 82, 130, 0.2);
+  box-shadow:
+    0 16px 54px rgba(238, 82, 130, 0.5),
+    0 0 0 10px rgba(238, 82, 130, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transform: translateX(-50%) scale(1.04);
+}
+
+.music-button svg {
+  width: 25px;
+  height: 25px;
+}
+
+.heart-path {
   position: absolute;
   display: none;
 }
